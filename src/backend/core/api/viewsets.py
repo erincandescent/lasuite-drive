@@ -1429,12 +1429,12 @@ class ItemViewSet(
         Shared method to authorize access based on the original URL of an Nginx subrequest
         and user permissions. Returns a dictionary of URL parameters if authorized.
 
-        The original url is passed by nginx in the "HTTP_X_ORIGINAL_URL" header.
-        See corresponding ingress configuration in Helm chart and read about the
-        nginx.ingress.kubernetes.io/auth-url annotation to understand how the Nginx ingress
-        is configured to do this.
+        The original url is passed by the ingress in the header configured by the
+        MEDIA_AUTH_URL_PARAMETER property. Your ingress must be configured to do authentication
+        "subrequests" to this endpoint, and that parameter must be configured with the appropriate
+        header name from which to read the original request URI.
 
-        Based on the original url and the logged in user, we must decide if we authorize Nginx
+        Based on the original url and the logged in user, we must decide if we authorize the ingress
         to let this request go through (by returning a 200 code) or if we block it (by returning
         a 403 error). Note that we return 403 errors without any further details for security
         reasons.
@@ -1448,9 +1448,9 @@ class ItemViewSet(
         - PermissionDenied if authorization fails.
         """
         # Extract the original URL from the request header
-        original_url = request.META.get("HTTP_X_ORIGINAL_URL")
+        original_url = request.META.get(settings.MEDIA_AUTH_URL_PARAMETER)
         if not original_url:
-            logger.debug("Missing HTTP_X_ORIGINAL_URL header in subrequest")
+            logger.debug("Missing %s header in subrequest", settings.MEDIA_AUTH_URL_PARAMETER)
             raise drf.exceptions.PermissionDenied()
 
         parsed_url = urlparse(original_url)
