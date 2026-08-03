@@ -8,6 +8,10 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- ✨(backend) make the forward auth request uri header configurable
+
 ## [v0.25.3] - 2026-10-23
 
 ### Security
