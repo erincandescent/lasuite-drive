@@ -1,4 +1,8 @@
-import { FooterProps, TreeViewDataType } from "@gouvfr-lasuite/ui-components";
+import {
+  FooterProps,
+  LaGaufreV2Props,
+  TreeViewDataType,
+} from "@gouvfr-lasuite/ui-components";
 import { ColumnPreferences } from "../explorer/types/columns";
 
 export enum ItemType {
@@ -196,8 +200,27 @@ export type LocalizedThemeCustomization<T> = {
   [key: string]: T;
 };
 
+type WaffleAPIType = {
+  apiUrl: LaGaufreV2Props["apiUrl"];
+  data?: never;
+};
+
+type WaffleDataType = {
+  apiUrl?: never;
+  data?: LaGaufreV2Props["data"];
+};
+
+export type WaffleType = Omit<
+  LaGaufreV2Props,
+  "apiUrl" | "data" | "widgetPath"
+> &
+  (WaffleAPIType | WaffleDataType) & {
+    widgetPath?: string;
+  };
+
 export interface ThemeCustomization {
   footer?: LocalizedThemeCustomization<FooterProps>;
+  waffle?: WaffleType;
 }
 
 export type ApiConfig = {
@@ -226,7 +249,6 @@ export type ApiConfig = {
     supportMessagesWidget?: boolean;
   };
   FRONTEND_THEME?: string;
-  FRONTEND_HIDE_GAUFRE?: boolean;
   FRONTEND_SILENT_LOGIN_ENABLED?: boolean;
   FRONTEND_EXTERNAL_HOME_URL?: string;
   FRONTEND_RELEASE_NOTE_ENABLED?: boolean;

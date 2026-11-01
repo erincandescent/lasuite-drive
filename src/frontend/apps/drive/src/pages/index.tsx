@@ -3,7 +3,6 @@ import Head from "next/head";
 import { useTranslation } from "next-i18next";
 import {
   Hero,
-  Footer,
   MainLayout,
   HomeGutter,
   Button,
@@ -19,11 +18,11 @@ import {
   ToasterItem,
 } from "@/features/ui/components/toaster/Toaster";
 import { useConfig } from "@/features/config/ConfigProvider";
-import { useThemeCustomization } from "@/hooks/useThemeCustomization";
 import { Feedback } from "@/features/feedback/Feedback";
 import { useRedirectAfterLogin } from "@/hooks/useRedirectAfterLogin";
 import { LeftPanelFooter } from "@/features/layouts/components/explorer/ExplorerLayout";
 import { useMessagesWidget } from "@/features/feedback/useMessagesWidget";
+import { Footer } from "@/features/footer";
 
 export default function HomePage() {
   const { t } = useTranslation();
@@ -74,7 +73,6 @@ export default function HomePage() {
 const HomePageContent = () => {
   const { t } = useTranslation();
   const { config } = useConfig();
-  const footerCustommization = useThemeCustomization("footer");
   const [redirectFailed, setRedirectFailed] = useState(false);
   const { canLoadWidget, showButton } = useMessagesWidget();
 
@@ -146,7 +144,7 @@ const HomePageContent = () => {
           }
         />
       </HomeGutter>
-      <Footer {...footerCustommization} />
+      <Footer />
     </HomePageLayout>
   );
 };
