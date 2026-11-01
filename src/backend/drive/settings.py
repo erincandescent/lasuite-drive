@@ -1153,6 +1153,13 @@ class Base(Configuration):
         environ_name="OIDC_RP_CLIENT_SECRET",
         environ_prefix=None,
     )
+    # Path to a file holding a client assertion JWT (RFC 7523), which authenticates
+    # the client instead of the secret. A plain Value, not SecretFileValue: the
+    # secret-file helper reads its file once at startup, while this one is read on
+    # every token request so that the platform can rotate it.
+    OIDC_RP_CLIENT_ASSERTION_FILE = values.Value(
+        None, environ_name="OIDC_RP_CLIENT_ASSERTION_FILE", environ_prefix=None
+    )
     OIDC_OP_JWKS_ENDPOINT = values.Value(environ_name="OIDC_OP_JWKS_ENDPOINT", environ_prefix=None)
     OIDC_OP_AUTHORIZATION_ENDPOINT = values.Value(
         environ_name="OIDC_OP_AUTHORIZATION_ENDPOINT", environ_prefix=None
@@ -1290,6 +1297,10 @@ class Base(Configuration):
 
     OIDC_RS_CLIENT_SECRET = values.Value(
         None, environ_name="OIDC_RS_CLIENT_SECRET", environ_prefix=None
+    )
+    # Same as OIDC_RP_CLIENT_ASSERTION_FILE, for the resource server's own client.
+    OIDC_RS_CLIENT_ASSERTION_FILE = values.Value(
+        None, environ_name="OIDC_RS_CLIENT_ASSERTION_FILE", environ_prefix=None
     )
 
     OIDC_RS_AUDIENCE_CLAIM = values.Value(

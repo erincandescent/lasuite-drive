@@ -11,6 +11,8 @@ and this project adheres to
 ### Added
 
 - ✨(backend) make the forward auth request uri header configurable
+- ✨(backend) allow authenticating the OIDC client with a JWT assertion
+  instead of a client secret
 
 ## [v0.25.3] - 2026-10-23
 

@@ -96,6 +96,9 @@ items:
                   {{- else if .configMap }}
                   configMap:
                     {{- toYaml .configMap | nindent 22 }}
+                  {{- else if .projected }}
+                  projected:
+                    {{- toYaml .projected | nindent 22 }}
                   {{- else if .emptyDir }}
                   emptyDir:
                     {{- toYaml .emptyDir | nindent 22 }}

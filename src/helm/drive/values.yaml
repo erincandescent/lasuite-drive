@@ -522,6 +522,9 @@ backend:
   ## @extra backend.persistence.volume-name.mountPath Path where the volume should be mounted to
   persistence: {}
 
+  ## @param backend.serviceAccountName Optional service account name to use for backend pods
+  serviceAccountName: null
+
   ## @param backend.extraVolumeMounts Additional volumes to mount on the backend.
   extraVolumeMounts: []
 

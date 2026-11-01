@@ -93,6 +93,8 @@ This document lists all configurable environment variables for the Drive applica
 | `OIDC_REDIRECT_REQUIRE_HTTPS` | Require HTTPS for OIDC redirects | `False` |
 | `OIDC_RP_CLIENT_ID` | OIDC client ID | `drive` |
 | `OIDC_RP_CLIENT_SECRET` | OIDC client secret | `None` |
+| `OIDC_RP_CLIENT_ASSERTION_FILE` | Path to a file holding a client assertion JWT (RFC 7523), used instead of the client secret | `None` |
+| `OIDC_RS_CLIENT_ASSERTION_FILE` | Same as `OIDC_RP_CLIENT_ASSERTION_FILE`, for the resource server's client | `None` |
 | `OIDC_RP_SCOPES` | OIDC scopes | `openid email` |
 | `OIDC_RP_SIGN_ALGO` | OIDC signing algorithm | `RS256` |
 | `OIDC_PKCE_CODE_CHALLENGE_METHOD` | OIDC PKCE challenge method | `S256` |

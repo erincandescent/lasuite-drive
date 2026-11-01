@@ -34,7 +34,8 @@ dependencies = [
     "django-cors-headers==4.9.0",
     "django-countries==8.2.0",
     "django-filter==25.2",
-    "django-lasuite[all]==0.1.0",
+    # Fork branch, until the client assertion support is released upstream.
+    "django-lasuite[all] @ git+https://github.com/erincandescent/django-lasuite@jwt-auth",
     "django-ltree==0.6.0",
     "django-parler==2.3",
     "django-prometheus==2.5.0",

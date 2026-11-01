@@ -20,6 +20,16 @@ OIDC_RS_ALLOWED_AUDIENCES=
 
 It implements the resource server using `django-lasuite`, see the [documentation](https://github.com/suitenumerique/django-lasuite/blob/main/documentation/how-to-use-oidc-resource-server-backend.md)
 
+### Authenticating without a client secret
+
+`OIDC_RS_CLIENT_ID` and `OIDC_RS_CLIENT_SECRET` can be replaced by a client
+assertion (RFC 7523): set `OIDC_RS_CLIENT_ASSERTION_FILE` to the path of a file
+holding a short-lived JWT, which the introspection request sends instead of the
+credentials. The file is read on every request, so a Kubernetes projected service
+account token can be rotated while the process runs. The assertion identifies the
+client through its subject claim, so it needs its own token: the one that
+authenticates the login client identifies that client, not the resource server's.
+
 ## Customise allowed routes
 
 Configure the `EXTERNAL_API` setting to control which routes and actions are available in the external API. Set it via the `EXTERNAL_API` environment variable (as JSON) or in Django settings.
